@@ -36,19 +36,29 @@
     }
     .logo { font-weight: 700; color: var(--black); }
     .nav ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
-    .nav > ul > li > a, .nav summary { color: var(--black); font-size: .95rem; cursor: pointer; }
-    .nav a:hover, .nav summary:hover { color: var(--orange); }
-    .dropdown { position: relative; }
-    .dropdown details { position: relative; }
-    .dropdown summary { list-style: none; }
-    .dropdown summary::-webkit-details-marker { display: none; }
-    .dropdown summary::after { content: " \25BE"; color: var(--orange); }
-    .menu {
-      position: absolute; top: calc(100% + 10px); right: 0; min-width: 250px;
-      background: var(--white); border: 1px solid var(--line); border-radius: 8px;
-      list-style: none; padding: 8px 0; box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    .nav > ul > li > a, .dd-toggle {
+      color: var(--black); font-size: .95rem; cursor: pointer;
+      background: none; border: 0; padding: 0; font-family: inherit; line-height: inherit;
+      transition: color .2s ease;
     }
-    .menu li a { display: block; padding: 9px 16px; color: var(--black); font-size: .93rem; white-space: nowrap; }
+    .nav a:hover, .dd-toggle:hover { color: var(--orange); }
+    .dd-toggle::after { content: " \25BE"; color: var(--orange); }
+
+    .dropdown { position: relative; }
+    .nav .menu {
+      position: absolute; top: 100%; right: 0; min-width: 250px;
+      display: block; gap: 0;
+      background: var(--white); border: 1px solid var(--line); border-radius: 8px;
+      list-style: none; padding: 8px 0; box-shadow: 0 8px 22px rgba(0,0,0,.10);
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+    }
+    /* open on hover (computer) or when tapped (phone) */
+    .dropdown:hover .menu,
+    .dropdown:focus-within .menu,
+    .dropdown.open .menu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    .menu li a { display: block; padding: 9px 16px; color: var(--black); font-size: .93rem; white-space: nowrap; transition: background .2s ease, color .2s ease; }
     .menu li a:hover { background: var(--grey); color: var(--orange); }
     .menu .group { padding: 8px 16px 4px; font-size: .75rem; color: #888; text-transform: uppercase; letter-spacing: .5px; }
 
@@ -123,22 +133,20 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li class="dropdown">
-          <details>
-            <summary>Work</summary>
-            <ul class="menu">
-              <li><a href="#work">All work</a></li>
-              <li class="group">Logos</li>
-              <li><a href="#mhu-logo">MHasan Usmani logo</a></li>
-              <li><a href="#getupzone-logo">Get Up Zone logo</a></li>
-              <li><a href="#getupzone-variants">Get Up Zone colour variants</a></li>
-              <li><a href="#safa-logo">Safa brand logo</a></li>
-              <li class="group">Presentations</li>
-              <li><a href="#attar-deck">Attar brand strategy</a></li>
-              <li><a href="#timelines-slide">Timelines slide</a></li>
-              <li class="group">Excel</li>
-              <li><a href="#excel-report">Excel result report</a></li>
-            </ul>
-          </details>
+          <button class="dd-toggle" type="button" aria-haspopup="true">Work</button>
+          <ul class="menu">
+            <li><a href="#work">All work</a></li>
+            <li class="group">Logos</li>
+            <li><a href="#mhu-logo">MHasan Usmani logo</a></li>
+            <li><a href="#getupzone-logo">Get Up Zone logo</a></li>
+            <li><a href="#getupzone-variants">Get Up Zone colour variants</a></li>
+            <li><a href="#safa-logo">Safa brand logo</a></li>
+            <li class="group">Presentations</li>
+            <li><a href="#attar-deck">Attar brand strategy</a></li>
+            <li><a href="#timelines-slide">Timelines slide</a></li>
+            <li class="group">Excel</li>
+            <li><a href="#excel-report">Excel result report</a></li>
+          </ul>
         </li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -351,5 +359,18 @@
     &copy; 2026 Mahdi Hassan Usmani. All rights reserved.
   </footer>
 
+<script>
+  document.querySelectorAll('.dd-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+  document.addEventListener('click', function () {
+    document.querySelectorAll('.dropdown.open').forEach(function (li) {
+      li.classList.remove('open');
+    });
+  });
+</script>
 </body>
 </html>
